@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoDeal - Car Dealership</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        }
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #374151;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold text-blue-600">AutoDeal</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inventory" class="text-gray-700 hover:text-blue-600">Inventory</a>
+                    <a href="#sell" class="text-gray-700 hover:text-blue-600">Sell Your Car</a>
+                    <a href="#financing" class="text-gray-700 hover:text-blue-600">Financing</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a>
+                    <a href="admin.html" class="btn-primary">Admin</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Find Your Perfect Car</h1>
+                <p class="text-xl md:text-2xl mb-8 text-blue-100">
+                    Browse our extensive inventory of quality vehicles
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#inventory" class="btn-primary bg-white text-blue-600 hover:bg-blue-50">
+                        Browse Inventory
+                    </a>
+                    <a href="#sell" class="btn-secondary border-white text-white hover:bg-white hover:text-blue-600">
+                        Sell Your Car
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Search -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold text-center mb-8">Quick Search</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <select class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <option>Make</option>
+                        <option>Toyota</option>
+                        <option>Honda</option>
+                        <option>Ford</option>
+                        <option>Tesla</option>
+                    </select>
+                    <select class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <option>Model</option>
+                        <option>Camry</option>
+                        <option>Accord</option>
+                        <option>F-150</option>
+                        <option>Model 3</option>
+                    </select>
+                    <select class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <option>Year</option>
+                        <option>2023</option>
+                        <option>2022</option>
+                        <option>2021</option>
+                    </select>
+                    <button class="btn-primary">Search Cars</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Cars -->
+    <section id="inventory" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Cars</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="carGrid">
+                <!-- Cars will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">What Our Customers Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="testimonialGrid">
+                <!-- Testimonials will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Contact Us</h2>
+                <p class="text-gray-600 mt-4">Get in touch to find your perfect car</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card p-8">
+                    <h3 class="text-xl font-semibold mb-4">Send us a message</h3>
+                    <form id="contactForm">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                            <input type="text" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                            <input type="tel" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea rows="4" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">Send Message</button>
+                    </form>
+                </div>
+                <div class="card p-8">
+                    <h3 class="text-xl font-semibold mb-4">Visit Our Showroom</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-medium">Address</h4>
+                            <p class="text-gray-600">123 Auto Street<br>Car City, ST 12345</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">Phone</h4>
+                            <p class="text-gray-600">(555) 123-4567</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">Email</h4>
+                            <p class="text-gray-600">info@autodeal.com</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">Hours</h4>
+                            <p class="text-gray-600">Mon-Fri: 9AM-7PM<br>Sat: 9AM-5PM<br>Sun: Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">AutoDeal</h3>
+                    <p class="text-gray-300">Your trusted partner for finding the perfect car.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#inventory">Inventory</a></li>
+                        <li><a href="#financing">Financing</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#sell">Sell Your Car</a></li>
+                        <li><a href="#financing">Car Financing</a></li>
+                        <li><a href="#">Trade-In</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <div class="text-gray-300 space-y-2">
+                        <p>123 Auto Street</p>
+                        <p>Car City, ST 12345</p>
+                        <p>(555) 123-4567</p>
+                        <p>info@autodeal.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 AutoDeal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Demo data
+        const cars = [
+            {
+                id: 1,
+                make: 'Toyota',
+                model: 'Camry',
+                year: 2023,
+                price: 28500,
+                mileage: 15000,
+                color: 'Silver'
+            },
+            {
+                id: 2,
+                make: 'Honda',
+                model: 'Accord',
+                year: 2022,
+                price: 26800,
+                mileage: 22000,
+                color: 'Blue'
+            },
+            {
+                id: 3,
+                make: 'Tesla',
+                model: 'Model 3',
+                year: 2023,
+                price: 42000,
+                mileage: 8000,
+                color: 'White'
+            },
+            {
+                id: 4,
+                make: 'Ford',
+                model: 'F-150',
+                year: 2023,
+                price: 35000,
+                mileage: 12000,
+                color: 'Black'
+            }
+        ];
+
+        const testimonials = [
+            {
+                name: 'John Smith',
+                content: 'Excellent service and great car selection! Found exactly what I was looking for.',
+                rating: 5
+            },
+            {
+                name: 'Sarah Johnson',
+                content: 'The team at AutoDeal made buying my first car stress-free. Highly recommended!',
+                rating: 5
+            }
+        ];
+
+        // Load cars
+        function loadCars() {
+            const carGrid = document.getElementById('carGrid');
+            carGrid.innerHTML = cars.map(car => `
+                <div class="card overflow-hidden">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-gray-500">${car.year} ${car.make} ${car.model}</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">${car.year} ${car.make} ${car.model}</h3>
+                        <p class="text-gray-600 mb-4">${car.mileage.toLocaleString()} miles • ${car.color}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$${car.price.toLocaleString()}</span>
+                            <button class="btn-primary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load testimonials
+        function loadTestimonials() {
+            const testimonialGrid = document.getElementById('testimonialGrid');
+            testimonialGrid.innerHTML = testimonials.map(testimonial => `
+                <div class="card p-6">
+                    <div class="flex items-center mb-4">
+                        ${Array(testimonial.rating).fill('⭐').join('')}
+                    </div>
+                    <p class="text-gray-700 mb-4">${testimonial.content}</p>
+                    <p class="font-semibold text-gray-900">${testimonial.name}</p>
+                </div>
+            `).join('');
+        }
+
+        // Handle contact form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you soon.');
+            this.reset();
+        });
+
+        // Initialize
+        loadCars();
+        loadTestimonials();
+    </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AutoDeal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background-color: #1f2937;
+        }
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+            background-color: #f9fafb;
+        }
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div class="sidebar fixed top-0 left-0 text-white">
+        <div class="p-6">
+            <h2 class="text-xl font-bold">AutoDeal Admin</h2>
+        </div>
+        <nav class="mt-8">
+            <a href="#dashboard" class="nav-item block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-white" onclick="showSection('dashboard')">
+                📊 Dashboard
+            </a>
+            <a href="#cars" class="nav-item block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-white" onclick="showSection('cars')">
+                🚗 Cars
+            </a>
+            <a href="#media" class="nav-item block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-white" onclick="showSection('media')">
+                📷 Media
+            </a>
+            <a href="#blog" class="nav-item block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-white" onclick="showSection('blog')">
+                📝 Blog
+            </a>
+            <a href="#testimonials" class="nav-item block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-white" onclick="showSection('testimonials')">
+                ⭐ Testimonials
+            </a>
+            <a href="#users" class="nav-item block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-white" onclick="showSection('users')">
+                👥 Users
+            </a>
+            <a href="#settings" class="nav-item block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-white" onclick="showSection('settings')">
+                ⚙️ Settings
+            </a>
+            <a href="index.html" class="nav-item block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-white">
+                🌐 View Website
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b">
+            <div class="px-6 py-4 flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-gray-900" id="pageTitle">Dashboard</h1>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">Welcome, Admin</span>
+                    <button class="btn-primary">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section p-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="card stat-card p-6">
+                    <h3 class="text-lg font-medium">Total Cars</h3>
+                    <p class="text-3xl font-bold mt-2">24</p>
+                </div>
+                <div class="card stat-card p-6">
+                    <h3 class="text-lg font-medium">Available</h3>
+                    <p class="text-3xl font-bold mt-2">18</p>
+                </div>
+                <div class="card stat-card p-6">
+                    <h3 class="text-lg font-medium">Sold This Month</h3>
+                    <p class="text-3xl font-bold mt-2">6</p>
+                </div>
+                <div class="card stat-card p-6">
+                    <h3 class="text-lg font-medium">Total Leads</h3>
+                    <p class="text-3xl font-bold mt-2">42</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold mb-4">Recent Leads</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <div>
+                                <p class="font-medium">John Doe</p>
+                                <p class="text-sm text-gray-600">Interested in 2023 Toyota Camry</p>
+                            </div>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">New</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <div>
+                                <p class="font-medium">Sarah Johnson</p>
+                                <p class="text-sm text-gray-600">Test drive request</p>
+                            </div>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Contacted</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <button class="btn-primary w-full" onclick="showSection('cars')">Add New Car</button>
+                        <button class="btn-primary w-full" onclick="showSection('blog')">Create Blog Post</button>
+                        <button class="btn-primary w-full" onclick="showSection('media')">Upload Media</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cars Section -->
+        <div id="cars" class="section p-6 hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold">Car Inventory</h2>
+                <button class="btn-primary" onclick="showAddCarForm()">Add New Car</button>
+            </div>
+            
+            <div class="card">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Car</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Price</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Mileage</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="carTableBody">
+                            <!-- Cars will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Car Form -->
+        <div id="addCarForm" class="section p-6 hidden">
+            <h2 class="text-xl font-bold mb-6">Add New Car</h2>
+            <div class="card p-6">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Make</label>
+                        <input type="text" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Model</label>
+                        <input type="text" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Year</label>
+                        <input type="number" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Price</label>
+                        <input type="number" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mileage</label>
+                        <input type="number" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Color</label>
+                        <input type="text" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                        <textarea rows="4" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div class="md:col-span-2 flex gap-4">
+                        <button type="submit" class="btn-primary">Save Car</button>
+                        <button type="button" class="btn-secondary" onclick="showSection('cars')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Other sections (simplified for demo) -->
+        <div id="media" class="section p-6 hidden">
+            <h2 class="text-xl font-bold mb-6">Media Manager</h2>
+            <div class="card p-6">
+                <p class="text-gray-600">Media upload and management interface would be here.</p>
+                <button class="btn-primary mt-4">Upload Media</button>
+            </div>
+        </div>
+
+        <div id="blog" class="section p-6 hidden">
+            <h2 class="text-xl font-bold mb-6">Blog Management</h2>
+            <div class="card p-6">
+                <p class="text-gray-600">Blog post creation and management interface would be here.</p>
+                <button class="btn-primary mt-4">Create Post</button>
+            </div>
+        </div>
+
+        <div id="testimonials" class="section p-6 hidden">
+            <h2 class="text-xl font-bold mb-6">Testimonials</h2>
+            <div class="card p-6">
+                <p class="text-gray-600">Customer testimonial management interface would be here.</p>
+                <button class="btn-primary mt-4">Add Testimonial</button>
+            </div>
+        </div>
+
+        <div id="users" class="section p-6 hidden">
+            <h2 class="text-xl font-bold mb-6">User Management</h2>
+            <div class="card p-6">
+                <p class="text-gray-600">User account management interface would be here.</p>
+                <button class="btn-primary mt-4">Add User</button>
+            </div>
+        </div>
+
+        <div id="settings" class="section p-6 hidden">
+            <h2 class="text-xl font-bold mb-6">Settings</h2>
+            <div class="card p-6">
+                <p class="text-gray-600">Site settings and configuration interface would be here.</p>
+                <button class="btn-primary mt-4">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo data
+        const cars = [
+            { id: 1, make: 'Toyota', model: 'Camry', year: 2023, price: 28500, mileage: 15000, status: 'Available' },
+            { id: 2, make: 'Honda', model: 'Accord', year: 2022, price: 26800, mileage: 22000, status: 'Available' },
+            { id: 3, make: 'Tesla', model: 'Model 3', year: 2023, price: 42000, mileage: 8000, status: 'Sold' },
+            { id: 4, make: 'Ford', model: 'F-150', year: 2023, price: 35000, mileage: 12000, status: 'Available' }
+        ];
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update page title
+            const titles = {
+                'dashboard': 'Dashboard',
+                'cars': 'Car Inventory',
+                'media': 'Media Manager',
+                'blog': 'Blog Management',
+                'testimonials': 'Testimonials',
+                'users': 'User Management',
+                'settings': 'Settings'
+            };
+            document.getElementById('pageTitle').textContent = titles[sectionId] || 'Dashboard';
+            
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('bg-gray-700', 'text-white');
+                item.classList.add('text-gray-300');
+            });
+            document.querySelector(`[onclick="showSection('${sectionId}')"]`).classList.add('bg-gray-700', 'text-white');
+        }
+
+        function showAddCarForm() {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById('addCarForm').classList.remove('hidden');
+            document.getElementById('pageTitle').textContent = 'Add New Car';
+        }
+
+        // Load cars table
+        function loadCarsTable() {
+            const tableBody = document.getElementById('carTableBody');
+            tableBody.innerHTML = cars.map(car => `
+                <tr>
+                    <td class="px-6 py-4">
+                        <div class="font-medium text-gray-900">${car.year} ${car.make} ${car.model}</div>
+                    </td>
+                    <td class="px-6 py-4 text-gray-900">$${car.price.toLocaleString()}</td>
+                    <td class="px-6 py-4 text-gray-900">${car.mileage.toLocaleString()} miles</td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-1 text-xs rounded-full ${car.status === 'Available' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                            ${car.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <button class="text-blue-600 hover:text-blue-800 mr-3">Edit</button>
+                        <button class="text-red-600 hover:text-red-800">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Initialize
+        loadCarsTable();
+        
+        // Set dashboard as default
+        showSection('dashboard');
+    </script>
+</body>
+</html>

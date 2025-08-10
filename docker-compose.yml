@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: 
+      context: ./client
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:5000
+      - NEXT_PUBLIC_SITE_URL=http://localhost:3000
+    depends_on:
+      - backend
+      - database
+
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@database:5432/car_dealership
+      - JWT_SECRET=your_jwt_secret_here
+      - NODE_ENV=development
+      - CLIENT_URL=http://localhost:3000
+    depends_on:
+      - database
+    volumes:
+      - ./server/uploads:/app/uploads
+
+  database:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=car_dealership
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
