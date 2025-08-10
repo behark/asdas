@@ -1,0 +1,44 @@
+[build]
+  # Build command for the client (Next.js)
+  command = "cd client && npm install && npm run build"
+  
+  # Directory to publish (Next.js output)
+  publish = "client/out"
+  
+  # Base directory
+  base = "."
+
+[build.environment]
+  # Node.js version
+  NODE_VERSION = "18"
+  
+  # Environment variables for build
+  NEXT_PUBLIC_API_URL = "https://your-backend-url.railway.app"
+  NEXT_PUBLIC_SITE_URL = "https://your-site.netlify.app"
+
+# Redirects for SPA routing
+[[redirects]]
+  from = "/api/*"
+  to = "https://your-backend-url.railway.app/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers for security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache static assets
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
